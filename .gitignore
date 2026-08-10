@@ -1,0 +1,40 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated installers and executables
+*.exe
+*.cab
+~*.DDF
+
+# Local extraction, verification, and generated check files
+v1_extracted/
+v1_temp/
+verify_*/
+v1_check.js
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp

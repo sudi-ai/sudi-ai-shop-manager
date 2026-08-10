@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>看看你的手机尾号</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Microsoft YaHei",sans-serif;color:#111}
+    body{display:flex;justify-content:center;background:#bcb4df;padding:0}
+    .app{width:min(560px,100vw);min-height:100vh;background:linear-gradient(180deg,#c9c3ec 0%,#e1ddfa 52%,#cfc8ee 100%);padding:22px 18px 28px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.live-tag{display:inline-block;padding:7px 16px;border-radius:20px;background:#8e86b5;color:#fff;font-weight:700}.sound{border:0;border-radius:20px;padding:7px 13px;background:#fff8;color:#51477a;font-size:14px;box-shadow:none}
+    h1{text-align:center;font-size:42px;line-height:1.15;margin:4px 0 16px;font-weight:900;letter-spacing:1px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#ffffff9c;border-radius:10px;text-align:center;padding:7px;color:#504672;font-weight:800}.stat b{display:block;color:#e82f68;font-size:21px}
+    .controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
+    input{width:100%;min-width:0;border:3px solid #44aa85;border-radius:8px;background:#fff;padding:11px 14px;text-align:center;font:800 28px Arial;letter-spacing:6px;outline:none}
+    button{border:0;border-radius:9px;padding:10px 18px;font:800 18px "Microsoft YaHei";cursor:pointer}.start{background:#ff3f75;color:#fff;box-shadow:0 5px 0 #cf2454}.start:active{transform:translateY(3px);box-shadow:0 2px 0 #cf2454}.start:disabled{opacity:.55}
+    .status{text-align:center;color:#583b88;font-weight:800;height:27px;margin-bottom:5px}
+    .reveal{height:112px;border-radius:14px;background:linear-gradient(135deg,#7564b7,#aa81e2);color:#fff;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;padding:10px 24px;margin:7px 0 12px;box-shadow:0 6px 16px #4f3f8033}.current{text-align:center}.current small{display:block;opacity:.82}.current-number{font:900 37px Arial;letter-spacing:5px}.result{text-align:center;border-left:1px solid #ffffff55}.amount{font-size:28px;font-weight:900;color:#ffe55c}.result-tag{display:inline-block;margin-top:5px;padding:4px 11px;border-radius:15px;background:#ff477d;font-weight:800}.reveal.counting{animation:cardPulse .65s ease infinite}.amount.rolling{font-size:36px;animation:moneyPulse .22s ease infinite;color:#fff16b;text-shadow:0 3px 0 #794b00,0 0 20px #ffed6b}.reveal.celebrate{animation:resultBurst .7s ease;box-shadow:0 0 0 7px #ffe767,0 0 42px 18px #ffd92b}
+    .table{border-radius:8px;overflow:hidden;background:#ded9f7;box-shadow:0 4px 15px #4f467733}
+    .row{display:grid;grid-template-columns:1.05fr 1.25fr .9fr 1.35fr;align-items:center;min-height:58px;border-bottom:1px solid #bdb4df;font-size:24px;text-align:center}
+    .row:last-child{border-bottom:0}.head{min-height:54px;background:#b9ade9;font-size:25px;font-weight:900}.row.new{animation:resultBurst .7s ease;background:#fff}.row.rare{box-shadow:inset 0 0 0 4px #ffe55c;animation:resultBurst .7s ease,spark 1s ease 2}.money.hot{color:#d4002f;font-weight:900}.rating{font-weight:800}.suggest{font-size:22px}
+    .fx{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.confetti{position:absolute;top:-30px;width:13px;height:22px;border-radius:3px;animation:fall var(--d) linear forwards;transform:rotate(var(--r))}.flash{position:fixed;inset:0;background:#fff5a8;opacity:0;animation:screenFlash .55s ease;pointer-events:none;z-index:8}
+    .overlay{position:fixed;inset:0;background:#30254ddd;display:none;place-items:center;padding:22px;z-index:10}.overlay.show{display:grid}.champion{width:min(460px,92vw);background:linear-gradient(160deg,#fff9ca,#ffd85d);border:7px solid #fff;border-radius:26px;text-align:center;padding:28px;box-shadow:0 20px 80px #0006;animation:championIn .65s cubic-bezier(.2,1.45,.45,1)}.crown{font-size:72px;animation:crownDrop .8s cubic-bezier(.2,1.5,.4,1)}.champion h2{font-size:34px;margin:0 0 12px;color:#8b3e00}.winner{font:900 48px Arial;color:#d6203f}.champion button{background:#ff477d;color:#fff;margin-top:8px}
+    @keyframes cardPulse{50%{transform:scale(1.025);filter:brightness(1.15)}}@keyframes moneyPulse{50%{transform:scale(1.13)}}@keyframes resultBurst{0%{transform:scale(.92);opacity:.25}55%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}@keyframes spark{50%{filter:brightness(1.12);box-shadow:inset 0 0 0 4px #ffe55c,0 0 24px #ffe55c}}@keyframes fall{to{top:110vh;transform:translateX(var(--x)) rotate(760deg)}}@keyframes screenFlash{20%{opacity:.65}100%{opacity:0}}@keyframes championIn{from{transform:scale(.55) rotate(-5deg);opacity:0}to{transform:scale(1);opacity:1}}@keyframes crownDrop{from{transform:translateY(-100px) rotate(-15deg);opacity:0}to{transform:none;opacity:1}}
+    .empty{padding:80px 20px;text-align:center;color:#766e96;font-size:20px}
+    .footer{display:flex;justify-content:center;gap:10px;margin-top:14px}.footer button{font-size:15px;background:#9389ba;color:#fff}.note{text-align:center;color:#625b7c;font-size:12px;margin:14px 0 0}
+    @media(max-width:430px){.app{padding:15px 10px}h1{font-size:34px}.row{font-size:20px;min-height:52px}.head{font-size:21px}.suggest{font-size:19px}.controls{grid-template-columns:1fr}.start{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="topbar"><span class="live-tag">人气号码榜</span><button id="sound" class="sound">🔊 提示音</button></div>
+    <h1>看看你的手机尾号</h1>
+    <div class="stats"><div class="stat">本轮进度<b id="progress">0/10</b></div><div class="stat">已测人数<b id="tested">0</b></div><div class="stat">当前最高<b id="topValue">--</b></div></div>
+    <div class="controls">
+      <input id="number" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="输入后4位" aria-label="手机号后4位">
+      <button id="start" class="start">立即评估</button>
+    </div>
+    <div id="status" class="status">输入后4位，按回车也可以测评</div>
+    <section id="revealCard" class="reveal"><div class="current"><small>正在揭晓</small><div id="currentNumber" class="current-number">----</div></div><div class="result"><div id="amount" class="amount">等待号码</div><span id="resultTag" class="result-tag">准备开始</span></div></section>
+    <section class="table" aria-label="号码评估榜">
+      <div class="row head"><div>手机尾号</div><div>预估价值</div><div>评级</div><div>建议</div></div>
+      <div id="rows"><div class="empty">等待第一个号码测评</div></div>
+    </section>
+    <div class="footer">
+      <button id="copy">复制最新结果</button>
+      <button id="clear">清空榜单</button>
+    </div>
+    <p class="note">预估价值与建议仅供直播互动娱乐，无市场定价依据，请勿据此消费或交易</p>
+  </main><div id="fx" class="fx"></div>
+  <div id="overlay" class="overlay"><div class="champion"><div class="crown">👑</div><h2>本轮号码冠军</h2><div id="winnerNumber" class="winner">----</div><p id="winnerText"></p><button id="continue">开启下一轮</button></div></div>
+<script>
+  const $=id=>document.getElementById(id),input=$('number'),status=$('status'),start=$('start'),rowsEl=$('rows');
+  let timer=null,latest='',history=[],round=[],totalTested=0,soundOn=true,audioCtx=null;
+  try{history=JSON.parse(localStorage.getItem('numberFunHistory')||'[]')}catch(_){history=[]}
+  function seedOf(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+  function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+  function evaluate(number){
+    const r=rng(seedOf(number)),d=[...number].map(Number),counts={};d.forEach(x=>counts[x]=(counts[x]||0)+1);
+    const amounts=Object.values(counts).sort((a,b)=>b-a),max=amounts[0],pairs=amounts.filter(x=>x===2).length;
+    const straightUp=d.every((x,i)=>i===0||x===d[i-1]+1),straightDown=d.every((x,i)=>i===0||x===d[i-1]-1),straight=straightUp||straightDown;
+    const abab=d[0]===d[2]&&d[1]===d[3]&&d[0]!==d[1],abba=d[0]===d[3]&&d[1]===d[2]&&d[0]!==d[1];
+    const tailPair=d[2]===d[3],lucky=d.filter(x=>x===6||x===8||x===9).length;
+    let value=1200+Math.floor(r()*3800),tag='普通组合';
+    if(!d.includes(4))value+=700;if(d[3]===8||d[3]===9)value+=800;value+=lucky*500;
+    if(max===4){value+=14000+d[0]*400;tag='四连豹子'}
+    else if(max===3){const repeated=Number(Object.keys(counts).find(k=>counts[k]===3));value+=7500+repeated*250;tag='三同豹子'}
+    else if(straight){value+=6500;tag=straightUp?'正顺子':'倒顺子'}
+    else if(abab||abba){value+=4500;tag=abba?'对称号':'循环号'}
+    else if(pairs===2){value+=3200;tag='双对组合'}
+    else if(tailPair){value+=2500;tag='同尾对子'}
+    else if(max===2){value+=1300;tag='含对子'}
+    else if(lucky>=2){value+=1800;tag='优质组合'}
+    value=Math.min(26888,Math.round(value));
+    let rating,suggest,score;if(value>=15000){score=98;rating='极品';suggest='珍藏使用'}else if(value>=10000){score=94;rating='很棒';suggest='长期使用'}else if(value>=7000){score=88;rating='优质';suggest='推荐保留'}else if(value>=4500){score=80;rating='中上';suggest='保持使用'}else if(value>=2800){score=72;rating='中等';suggest='可以使用'}else{score=65;rating='一般';suggest='随心使用'}
+    return{number,value,score,rating,suggest,tag,time:Date.now()}
+  }
+  function save(){localStorage.setItem('numberFunHistory',JSON.stringify(history.slice(0,14)))}
+  function beep(freq=700,dur=.12){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.connect(g);g.connect(audioCtx.destination);g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur)}catch(_){}}
+  function effects(big=false){const fx=$('fx'),colors=['#ff3d75','#ffe55c','#5de3ff','#8b65e8','#58d66d','#fff'],count=big?90:48;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.setProperty('--d',(1.5+Math.random()*1.7)+'s');p.style.setProperty('--r',(Math.random()*360)+'deg');p.style.setProperty('--x',(-80+Math.random()*160)+'px');fx.appendChild(p);setTimeout(()=>p.remove(),3400)}const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),700)}
+  function updateStats(){const top=history.length?Math.max(...history.map(x=>x.value)):0;$('progress').textContent=`${round.length}/10`;$('tested').textContent=totalTested;$('topValue').textContent=top?top+'元':'--'}
+  function announce(item,oldTop){if(item.value>oldTop&&oldTop>0)return`榜首易主！${item.number} 超过 ${oldTop} 元，成为新的第一名！`;if(item.tag==='四连豹子')return'至尊四连号出现！皇冠已经为它准备好了！';if(item.tag!=='普通组合')return`检测到稀有组合：${item.tag}！这个号码不简单！`;if(item.value>=7000)return'价值突破高位！目前非常有竞争力！';return'结果已经揭晓，下一位能不能超过它？'}
+  function showChampion(){if(!round.length)return;const w=round.reduce((a,b)=>b.value>a.value?b:a);$('winnerNumber').textContent=w.number;$('winnerText').textContent=`预估价值 ${w.value}元｜${w.rating}｜${w.tag}`;$('overlay').classList.add('show');effects(true);beep(1080,.5)}
+  function finishReveal(item,oldTop){const card=$('revealCard'),amount=$('amount'),tag=$('resultTag'),big=item.score>=94||item.tag==='四连豹子';amount.className='amount';amount.textContent=item.value+'元';tag.textContent=item.tag;card.classList.add('celebrate');setTimeout(()=>card.classList.remove('celebrate'),900);history=history.filter(x=>x.number!==item.number);history.unshift(item);round.push(item);totalTested++;save();render(true);updateStats();effects(big);beep(big?1040:780,big?.42:.22);latest=`手机尾号 ${item.number}｜${item.tag}｜预估价值 ${item.value}元｜评级 ${item.rating}｜建议 ${item.suggest}（仅供娱乐）`;status.textContent=announce(item,oldTop);input.disabled=false;start.disabled=false;input.value='';input.focus();if(round.length>=10)setTimeout(showChampion,1100)}
+  function rollAmount(item,oldTop){const amount=$('amount');amount.className='amount rolling';let frame=0,frames=34;const rolling=setInterval(()=>{frame++;const eased=1-Math.pow(1-frame/frames,3),jitter=frame<frames?Math.floor(Math.random()*180):0;amount.textContent=Math.min(item.value,Math.floor(item.value*eased)+jitter)+'元';if(frame>=frames){clearInterval(rolling);finishReveal(item,oldTop)}},45)}
+  function render(isNew=false){if(!history.length){rowsEl.innerHTML='<div class="empty">等待第一个号码测评</div>';return}rowsEl.innerHTML=history.slice(0,14).map((x,i)=>`<div class="row ${isNew&&i===0?'new':''} ${isNew&&i===0&&x.tag!=='普通组合'?'rare':''}"><div>${x.number}</div><div class="money ${x.value>=8000?'hot':''}">${x.value}元</div><div class="rating">${x.rating}</div><div class="suggest">${x.suggest}</div></div>`).join('')}
+  function begin(){const number=input.value;if(number.length!==4){status.textContent='请完整输入4位数字';return}if(round.length>=10){status.textContent='本轮已经结束，请先查看冠军';showChampion();return}clearInterval(timer);input.disabled=true;start.disabled=true;const card=$('revealCard'),amount=$('amount');$('currentNumber').textContent=number;$('resultTag').textContent='价值正在上涨';card.classList.add('counting');let count=3;amount.className='amount';amount.textContent=count;status.textContent='悬念揭晓中：3';beep(520);timer=setInterval(()=>{count--;if(count>0){amount.textContent=count;status.textContent=`悬念揭晓中：${count}`;beep(560+(3-count)*120)}else{clearInterval(timer);card.classList.remove('counting');status.textContent='价值正在快速上涨……';const oldTop=history.length?Math.max(...history.map(x=>x.value)):0;rollAmount(evaluate(number),oldTop)}},650)}
+  input.addEventListener('input',()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,4)});input.addEventListener('keydown',e=>{if(e.key==='Enter')begin()});start.onclick=begin;
+  $('clear').onclick=()=>{clearInterval(timer);history=[];round=[];totalTested=0;save();render();updateStats();$('overlay').classList.remove('show');$('currentNumber').textContent='----';$('amount').className='amount';$('amount').textContent='等待号码';$('resultTag').textContent='准备开始';status.textContent='榜单已清空';input.disabled=false;start.disabled=false;input.focus()};
+  $('copy').onclick=async()=>{if(!latest){status.textContent='请先测评一个号码';return}try{await navigator.clipboard.writeText(latest)}catch(_){const t=document.createElement('textarea');t.value=latest;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}status.textContent='最新结果已复制'};
+  $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 提示音':'🔇 已静音';if(soundOn)beep(760)};
+  $('continue').onclick=()=>{round=[];$('overlay').classList.remove('show');$('currentNumber').textContent='----';$('amount').className='amount';$('amount').textContent='等待号码';$('resultTag').textContent='新一轮';status.textContent='新一轮开始，看看谁能成为号码冠军';updateStats();input.focus()};
+  history=history.filter(x=>/^\d{4}$/.test(String(x.number))).map(x=>evaluate(String(x.number)));save();render();updateStats();input.focus();
+</script>
+</body>
+</html>
